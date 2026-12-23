@@ -1,0 +1,15 @@
+# Order matters: the key goes in BEFORE password login is switched off,
+# otherwise we lock ourselves out.
+- name: Install admin SSH key
+  ansible.posix.authorized_key:
+    user: "{{ admin_user }}"
+    key: "{{ admin_ssh_pubkey }}"
+    state: present
+
+- name: Harden sshd
+  ansible.builtin.template:
+    src: hardening.conf.j2
+    dest: /etc/ssh/sshd_config.d/10-hardening.conf
+    mode: "0644"
+    validate: /usr/sbin/sshd -t -f %s
+  notify: Restart ssh

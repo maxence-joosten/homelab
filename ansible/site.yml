@@ -5,3 +5,4 @@
   hosts: pi
   roles:
     - { role: base,      tags: base }
+    - { role: ssh,       tags: ssh }
