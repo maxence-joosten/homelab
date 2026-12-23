@@ -1,0 +1,16 @@
+# Secrets never go in git
+.vault_pass*
+*.env
+.env
+!*.env.example
+secrets/
+
+# Ansible
+*.retry
+.ansible/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
