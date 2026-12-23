@@ -1,0 +1,6 @@
+# Without this, container logs grow forever and fill the disk.
+docker_daemon_config:
+  log-driver: local
+  log-opts:
+    max-size: 10m
+    max-file: "3"
