@@ -1,0 +1,19 @@
+- name: Create appdata directory on the NVMe
+  ansible.builtin.file:
+    path: "{{ appdata_dir }}"
+    state: directory
+    owner: "{{ admin_user }}"
+    group: "{{ admin_user }}"
+    mode: "0755"
+
+# nofail: the Pi still boots when a USB disk is missing or dead.
+- name: Mount external data disks
+  ansible.posix.mount:
+    path: "{{ item.mountpoint }}"
+    src: "UUID={{ item.uuid }}"
+    fstype: "{{ item.fstype }}"
+    opts: defaults,nofail,x-systemd.device-timeout=10s
+    state: mounted
+  loop: "{{ data_disks }}"
+  loop_control:
+    label: "{{ item.name }}"

@@ -8,3 +8,4 @@
     - { role: ssh,       tags: ssh }
     - { role: tailscale, tags: tailscale }
     - { role: firewall,  tags: firewall }
+    - { role: storage,   tags: storage }
