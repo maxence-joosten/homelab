@@ -1,0 +1,7 @@
+# Always-on devices that are NOT on the UPS (Proximus Wi-Fi repeaters).
+SENSORS="192.168.1.51 192.168.1.4"
+CHECK_INTERVAL=30
+# 15 minutes of outage before safe mode.
+SAFE_MODE_AFTER=900
+DATA_MOUNTS="/mnt/samsung_external /mnt/toshiba_external/Media /mnt/toshiba_external/Nextcloud"
+NTFY_URL="http://127.0.0.1:8222/homelab"

@@ -1,0 +1,12 @@
+[Unit]
+Description=UPS watchdog (power outage detection via always-on LAN devices)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/sbin/ups-watchdog
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
