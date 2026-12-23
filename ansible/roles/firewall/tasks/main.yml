@@ -1,0 +1,27 @@
+# Allow rules first, enable last: enabling an empty ruleset would cut our
+# own SSH session.
+- name: Install ufw
+  ansible.builtin.apt:
+    name: ufw
+    state: present
+
+- name: Allow SSH from the LAN
+  community.general.ufw:
+    rule: allow
+    port: "22"
+    proto: tcp
+    from_ip: "{{ lan_subnet }}"
+    comment: SSH from LAN
+
+- name: Allow everything coming in over Tailscale
+  community.general.ufw:
+    rule: allow
+    direction: in
+    interface: tailscale0
+    comment: Tailnet
+
+- name: Default policies and enable
+  community.general.ufw:
+    state: enabled
+    policy: deny
+    direction: incoming

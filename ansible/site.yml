@@ -7,3 +7,4 @@
     - { role: base,      tags: base }
     - { role: ssh,       tags: ssh }
     - { role: tailscale, tags: tailscale }
+    - { role: firewall,  tags: firewall }
