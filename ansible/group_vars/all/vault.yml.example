@@ -1,0 +1,4 @@
+# Copy to vault.yml, fill in, then encrypt:
+#   ansible-vault encrypt group_vars/all/vault.yml
+# Only the encrypted file may be committed.
+vault_tailscale_authkey: "tskey-auth-..."

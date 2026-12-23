@@ -1,0 +1,6 @@
+# Provisions the Pi from a fresh OS install to "ready for containers".
+# Run:  ansible-playbook site.yml            (everything)
+#       ansible-playbook site.yml --tags ssh (one role)
+- name: Provision homelab Pi
+  hosts: pi
+  roles:
