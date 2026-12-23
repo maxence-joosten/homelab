@@ -4,3 +4,4 @@
 - name: Provision homelab Pi
   hosts: pi
   roles:
+    - { role: base,      tags: base }

@@ -1,0 +1,11 @@
+base_packages:
+  - ca-certificates
+  - curl
+  - git
+  - gnupg
+  - htop
+  - python3-debian  # needed by Ansible's deb822_repository module
+  - vim
+  - smartmontools
+  - unattended-upgrades
+journald_max_use: 200M
