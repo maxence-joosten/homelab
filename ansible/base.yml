@@ -1,0 +1,6 @@
+# Base system: packages, hostname, timezone, journald
+# Run on its own:  ansible-playbook base.yml
+- name: "Base system: packages, hostname, timezone, journald"
+  hosts: pi
+  roles:
+    - { role: base, tags: base }

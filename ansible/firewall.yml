@@ -1,0 +1,6 @@
+# Firewall (ufw)
+# Run on its own:  ansible-playbook firewall.yml
+- name: "Firewall (ufw)"
+  hosts: pi
+  roles:
+    - { role: firewall, tags: firewall }

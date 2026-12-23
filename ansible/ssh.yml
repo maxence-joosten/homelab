@@ -1,0 +1,6 @@
+# SSH: admin key and sshd hardening
+# Run on its own:  ansible-playbook ssh.yml
+- name: "SSH: admin key and sshd hardening"
+  hosts: pi
+  roles:
+    - { role: ssh, tags: ssh }

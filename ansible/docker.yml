@@ -1,0 +1,6 @@
+# Docker engine
+# Run on its own:  ansible-playbook docker.yml
+- name: "Docker engine"
+  hosts: pi
+  roles:
+    - { role: docker, tags: docker }

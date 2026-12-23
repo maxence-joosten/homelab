@@ -1,0 +1,6 @@
+# Tailscale VPN
+# Run on its own:  ansible-playbook tailscale.yml
+- name: "Tailscale VPN"
+  hosts: pi
+  roles:
+    - { role: tailscale, tags: tailscale }

@@ -33,8 +33,8 @@ docs/        Write-up / portfolio site (planned)
 cd ansible
 ansible-galaxy collection install -r requirements.yml
 ansible-playbook site.yml --check --diff   # dry run
-ansible-playbook site.yml                  # apply
-ansible-playbook site.yml --tags docker    # one role only
+ansible-playbook site.yml                  # apply everything
+ansible-playbook docker.yml                # one part only
 ```
 
 ## Roadmap

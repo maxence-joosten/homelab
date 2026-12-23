@@ -1,12 +1,10 @@
-# Provisions the Pi from a fresh OS install to "ready for containers".
-# Run:  ansible-playbook site.yml            (everything)
-#       ansible-playbook site.yml --tags ssh (one role)
-- name: Provision homelab Pi
-  hosts: pi
-  roles:
-    - { role: base,      tags: base }
-    - { role: ssh,       tags: ssh }
-    - { role: tailscale, tags: tailscale }
-    - { role: firewall,  tags: firewall }
-    - { role: storage,   tags: storage }
-    - { role: docker,    tags: docker }
+# Runs everything: provisions the Pi from a fresh OS install to
+# "ready for containers". Each part is also a playbook of its own.
+#   ansible-playbook site.yml   (everything, in this order)
+#   ansible-playbook ssh.yml    (one part)
+- import_playbook: base.yml
+- import_playbook: ssh.yml
+- import_playbook: tailscale.yml
+- import_playbook: firewall.yml
+- import_playbook: storage.yml
+- import_playbook: docker.yml

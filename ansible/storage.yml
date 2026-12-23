@@ -1,0 +1,6 @@
+# Storage: appdata directory and data disk mounts
+# Run on its own:  ansible-playbook storage.yml
+- name: "Storage: appdata directory and data disk mounts"
+  hosts: pi
+  roles:
+    - { role: storage, tags: storage }
