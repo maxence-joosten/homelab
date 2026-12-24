@@ -15,7 +15,7 @@ Each machine has its own folder with its documentation, stacks and scripts.
 
 ```
 ansible/    Provisioning for all machines (shared roles, one inventory)
-pi/         Raspberry Pi 5: docs, Docker Compose stacks, scripts
+pi/         Raspberry Pi 5: docs, Compose stacks, scripts
 ```
 
 ## Design principles
@@ -32,5 +32,5 @@ cd ansible
 ansible-galaxy collection install -r requirements.yml
 ansible-playbook site.yml --check --diff   # dry run
 ansible-playbook site.yml                  # apply everything
-ansible-playbook docker.yml                # one part only
+ansible-playbook ssh.yml                   # one part only
 ```

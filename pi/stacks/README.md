@@ -9,5 +9,6 @@ Planned:
 - `media/`: Jellyfin, *arr apps, download client
 - `home/`: Home Assistant, MQTT, Zigbee2MQTT
 
-Note: ports published by Docker bypass ufw. Services bind to `127.0.0.1` and are
+Containers run on Podman. Note: ports published by rootful containers bypass ufw
+(they are NAT'ed before ufw sees them). Services bind to `127.0.0.1` and are
 reached through the reverse proxy.
