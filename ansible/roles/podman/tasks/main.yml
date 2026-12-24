@@ -1,0 +1,64 @@
+- name: Install Podman
+  ansible.builtin.apt:
+    name: "{{ podman_packages }}"
+    update_cache: true
+    cache_valid_time: 3600
+    state: present
+
+# Rootless containers need a range of extra UIDs/GIDs for the user.
+# Ubuntu usually adds these when the user is created; this makes sure.
+- name: Give the user sub-UIDs and sub-GIDs
+  ansible.builtin.lineinfile:
+    path: "{{ item }}"
+    regexp: "^{{ podman_user }}:"
+    line: "{{ podman_user }}:{{ podman_subid_start }}:{{ podman_subid_count }}"
+    create: true
+    mode: "0644"
+  loop:
+    - /etc/subuid
+    - /etc/subgid
+
+- name: Allow rootless containers to use ports from {{ podman_unprivileged_port_start }}
+  ansible.posix.sysctl:
+    name: net.ipv4.ip_unprivileged_port_start
+    value: "{{ podman_unprivileged_port_start }}"
+    sysctl_file: /etc/sysctl.d/90-podman.conf
+    state: present
+
+# Container logs go to journald, which the base role already caps in size.
+# (Docker needed its own log rotation for this.)
+- name: Create containers.conf drop-in directory
+  ansible.builtin.file:
+    path: /etc/containers/containers.conf.d
+    state: directory
+    mode: "0755"
+
+- name: Send container logs to journald
+  ansible.builtin.copy:
+    dest: /etc/containers/containers.conf.d/10-logging.conf
+    content: |
+      [containers]
+      log_driver = "journald"
+    mode: "0644"
+
+# Without linger, the user's services (= the containers) only run while the
+# user is logged in. With linger they start at boot.
+- name: Start the user's services at boot (linger)
+  ansible.builtin.command:
+    cmd: "loginctl enable-linger {{ podman_user }}"
+    creates: "/var/lib/systemd/linger/{{ podman_user }}"
+
+- name: Look up the user's UID
+  ansible.builtin.command:
+    cmd: "id -u {{ podman_user }}"
+  register: podman_uid
+  changed_when: false
+
+- name: Create the Quadlet directory
+  ansible.builtin.file:
+    path: "/home/{{ podman_user }}/.config/containers/systemd"
+    state: directory
+    owner: "{{ podman_user }}"
+    group: "{{ podman_user }}"
+    mode: "0755"
+  notify: Reload user systemd

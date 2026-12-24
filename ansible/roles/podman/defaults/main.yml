@@ -1,0 +1,17 @@
+# Containers run rootless, as this user, from Quadlet files in
+# ~/.config/containers/systemd/ (one .container file = one systemd service).
+podman_user: "{{ admin_user }}"
+
+podman_packages:
+  - podman
+  - passt      # pasta: rootless networking (port forwarding into containers)
+  - uidmap     # newuidmap/newgidmap: user namespaces for rootless containers
+
+# Rootless containers may not bind ports below 1024 by default. Lowering the
+# limit to 53 lets the DNS server (53) and the reverse proxy (80/443) run
+# rootless too.
+podman_unprivileged_port_start: 53
+
+# Range of sub-UIDs/GIDs the user maps into containers.
+podman_subid_start: 100000
+podman_subid_count: 65536

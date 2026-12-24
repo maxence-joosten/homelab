@@ -1,0 +1,6 @@
+# Podman (rootless, Quadlets)
+# Run on its own:  ansible-playbook podman.yml
+- name: "Podman (rootless, Quadlets)"
+  hosts: pi
+  roles:
+    - { role: podman, tags: podman }
