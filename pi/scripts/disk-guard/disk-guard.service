@@ -1,0 +1,12 @@
+[Unit]
+Description=Disk guard (stop qBittorrent downloads when disks run low)
+After=docker.service
+Wants=docker.service
+
+[Service]
+ExecStart=/usr/local/sbin/disk-guard
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+# "mountpoint:min_free_GB". Downloads live on Extra; the app configs and
+# databases live on Media, so that one must never fill up either.
+GUARDS="/mnt/toshiba_external/Extra:25 /mnt/toshiba_external/Media:15"
+# Downloads start again once every disk has min + RESUME_MARGIN GB free.
+RESUME_MARGIN=10
+CHECK_INTERVAL=60
+NTFY_URL="http://127.0.0.1:8222/homelab"
