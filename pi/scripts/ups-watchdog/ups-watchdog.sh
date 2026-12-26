@@ -13,6 +13,7 @@ set -u
 CONFIG=${UPS_CONFIG:-/etc/default/ups-watchdog}
 SENSORS="192.168.1.51 192.168.1.4"
 CHECK_INTERVAL=30
+ALERT_AFTER=180   # quiet period: a router Wi-Fi restart takes ~1 min
 SAFE_MODE_AFTER=900
 DATA_MOUNTS="/mnt/samsung_external /mnt/toshiba_external/Media /mnt/toshiba_external/Nextcloud"
 NTFY_URL=""
@@ -56,8 +57,9 @@ leave_safe_mode() {
 }
 
 outage_since=0
+alerted=0
 safe_mode=0
-log "started; sensors: $SENSORS, safe mode after ${SAFE_MODE_AFTER}s"
+log "started; sensors: $SENSORS, alert after ${ALERT_AFTER}s, safe mode after ${SAFE_MODE_AFTER}s"
 
 # Give the network time to come up after boot, to avoid a false alarm.
 sleep "$CHECK_INTERVAL"
@@ -67,15 +69,21 @@ while true; do
     if power_ok; then
         if (( safe_mode )); then
             leave_safe_mode
-        elif (( outage_since )); then
+        elif (( alerted )); then
             notify "Homelab: power restored" "Power back after $(( (now - outage_since) / 60 )) min, nothing had to be stopped."
+        elif (( outage_since )); then
+            log "sensors back after $(( now - outage_since ))s, no alert sent"
         fi
         outage_since=0
+        alerted=0
         safe_mode=0
     else
         if (( outage_since == 0 )); then
             outage_since=$now
-            notify "Homelab: power outage?" "No sensor answers. Safe mode in $((SAFE_MODE_AFTER / 60)) min if it stays like this."
+            log "no sensor answers, alert in ${ALERT_AFTER}s if it stays like this"
+        elif (( ! alerted && now - outage_since >= ALERT_AFTER )); then
+            alerted=1
+            notify "Homelab: power outage?" "No sensor answers for $(( (now - outage_since) / 60 )) min. Safe mode in $(( (SAFE_MODE_AFTER - (now - outage_since)) / 60 )) min if it stays like this."
         elif (( ! safe_mode && now - outage_since >= SAFE_MODE_AFTER )); then
             enter_safe_mode
             safe_mode=1
